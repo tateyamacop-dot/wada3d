@@ -7,18 +7,18 @@
 <meta name="claude:search" content="ため池の改修工事の完成形を、指で回して見られる3Dモデルで表したページ。現況・施工中（仮設道路・進入路・開削部）・完成の3段階を切り替え、斜め上・正面・下流側・真上から見られる。堤体、洪水吐、取水施設、満水位の水面と周りの地形を立体で表示する。工事説明用の鳥瞰イメージ。">
 <style>
 :root{--blue:#1f4e9c;--ink:#1b2026;--mut:#5a6470;--card:#fff;--line:#d5dbe2;--bg:#eef1f4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Meiryo","Yu Gothic UI","Hiragino Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.6 "Meiryo","Yu Gothic UI","Hiragino Sans",system-ui,sans-serif}
 .head{background:var(--blue);color:#fff;padding:12px max(3vw,14px)}
-.head h1{margin:0;font-size:clamp(19px,2.6vw,28px);line-height:1.25}
+.head h1{margin:0;overflow-wrap:anywhere;font-size:clamp(19px,2.6vw,28px);line-height:1.25}
 .head p{margin:2px 0 0;font-size:14px;opacity:.9}
-.stage{position:relative;height:min(76vh,780px);min-height:420px;background:linear-gradient(#bcd7ee,#eef3f7);overflow:hidden}
+.stage{position:relative;height:min(74vh,780px);min-height:420px;background:linear-gradient(#bcd7ee,#eef3f7);overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #labs{position:absolute;inset:0;pointer-events:none}
 .lab{position:absolute;left:0;top:0;font-size:13px;font-weight:600;color:#13202c;background:rgba(255,255,255,.92);border:1px solid #8aa0b8;border-radius:4px;padding:2px 7px;white-space:nowrap;transform:translate(-50%,-130%)}
 .lab::after{content:"";position:absolute;left:50%;bottom:-8px;width:1px;height:8px;background:#40546b}
-.tools{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;max-width:calc(100% - 90px)}
-.row{display:flex;flex-wrap:wrap;gap:6px}
+.bar{background:#dde7f1;border-bottom:1px solid #b9c8d8;padding:8px max(3vw,10px)}.tools{display:flex;flex-wrap:wrap;gap:6px 14px;max-width:1240px}
+.row{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto;max-width:100%}
 .tools button{font:inherit;font-size:14px;min-height:38px;padding:5px 12px;border-radius:6px;border:1px solid #9fb1c5;background:rgba(255,255,255,.95);color:#13202c;cursor:pointer}
 .tools button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .mode button[aria-pressed=true]{background:#c0392b;border-color:#c0392b}
@@ -34,16 +34,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Meiryo","Yu G
 .leg span{color:var(--mut);font-size:14px;white-space:nowrap}
 .note{font-size:14.5px;color:var(--mut)}
 .note p{margin:0 0 8px}
+@media(max-width:600px){.head p{font-size:12.5px}.tools button{font-size:13px;min-height:36px;padding:4px 9px}.lab{font-size:11px;padding:1px 5px}.stage{height:68vh;min-height:360px}.nor{width:46px;height:46px}.nor svg{width:36px;height:36px}}
 </style>
 </head>
 <body>
 <header class="head">
   <h1>和田地区ため池整備工事　完成イメージ（3D）</h1>
-  <p>壱岐市芦辺町　｜　ドラッグで回転・ホイール（ピンチ）で拡大縮小・右ドラッグ（2本指）で移動</p>
+  <p>壱岐市芦辺町　｜　ドラッグで回転・ホイール（ピンチ）で拡大縮小・右ドラッグ（2本指）で移動　｜　スマホは指1本で回転・2本指で拡大と移動</p>
 </header>
-<section class="stage">
-  <canvas id="cv" aria-label="ため池整備工事の3Dモデル"></canvas>
-  <div id="labs"></div>
+<nav class="bar">
   <div class="tools">
     <div class="row mode" role="group" aria-label="表示する段階">
       <button data-mode="genkyo" aria-pressed="false">現況</button>
@@ -59,6 +58,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Meiryo","Yu G
       <button id="rot" aria-pressed="false">自動回転</button>
     </div>
   </div>
+</nav>
+<section class="stage">
+  <canvas id="cv" aria-label="ため池整備工事の3Dモデル"></canvas>
+  <div id="labs"></div>
   <div class="nor" title="北"><svg viewBox="-22 -22 44 44"><g id="nar"><path d="M0-18 7 6 0 1-7 6Z" fill="#c62828"/><text x="0" y="17" text-anchor="middle" font-size="10" font-weight="700" fill="#13202c">N</text></g></svg></div>
   <div class="msg" id="msg">3Dモデルを読み込んでいます…</div>
 </section>
